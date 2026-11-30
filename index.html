@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ละมุนคาเฟ่ (Lamoon Cafe) - กาแฟดี ขนมอบสดใหม่ บรรยากาศอบอุ่น</title>
+    <!-- ฟอนต์ภาษาไทยสไตล์ละมุนและอ่านง่ายจาก Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Mali:wght@400;600;700&family=Prompt:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- 1. Sticky Navbar -->
+    <header class="navbar" id="navbar">
+        <div class="container nav-container">
+            <a href="#home" class="brand-logo">
+                <img src="images/logo.png" alt="โลโก้ ละมุนคาเฟ่">
+                <span>ละมุนคาเฟ่</span>
+            </a>
+
+            <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="เปิดเมนู">
+                <span></span>
+                <span></span>
+                <span></span>
+            </button>
+
+            <nav class="nav-links" id="navLinks">
+                <a href="#home">หน้าแรก</a>
+                <a href="#highlights">จุดเด่นของเรา</a>
+                <a href="#menu">เมนูแนะนำ</a>
+                <a href="#promotion">โปรโมชั่น</a>
+                <a href="#contact" class="nav-cta">ติดต่อร้าน</a>
+            </nav>
+        </div>
+    </header>
+
+    <!-- 2. Hero Section -->
+    <section id="home" class="hero-section">
+        <div class="hero-banner-wrapper">
+            <img src="images/banner.jpg" alt="แบนเนอร์ ละมุนคาเฟ่ กาแฟดี ขนมอบสดใหม่" class="hero-image">
+            <div class="hero-overlay">
+                <div class="container hero-content">
+                    <span class="hero-badge">ยินดีต้อนรับสู่ ละมุนคาเฟ่</span>
+                    <h1>กาแฟดี ขนมอบสดใหม่<br>เติมช่วงเวลาธรรมดาให้อบอุ่นขึ้น</h1>
+                    <p>คัดสรรเมล็ดกาแฟคุณภาพ ชงด้วยความใส่ใจ พร้อมเบเกอรี่โฮมเมดอบสดใหม่จากเตาทุกวัน</p>
+                    <div class="hero-buttons">
+                        <a href="#menu" class="btn btn-primary">ดูเมนูแนะนำ</a>
+                        <a href="#promotion" class="btn btn-secondary">โปรโมชั่นพิเศษ</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 3. Brand Highlights Section (ครบทั้ง 5 ไอคอน) -->
+    <section id="highlights" class="section highlights-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>ความละมุนที่ตั้งใจส่งมอบ</h2>
+                <p>5 เอกลักษณ์ที่ทำให้ทุกแก้วและทุกคำของละมุนคาเฟ่เป็นช่วงเวลาพิเศษของคุณ</p>
+            </div>
+
+            <div class="highlights-grid">
+                <div class="highlight-card">
+                    <div class="icon-box">
+                        <img src="images/icon-01.png" alt="ทำเลเดินทางสะดวก">
+                    </div>
+                    <h3>เดินทางสะดวก หาไม่ยาก</h3>
+                    <p>ตั้งอยู่ในทำเลที่เข้าถึงง่าย มีจุดสังเกตชัดเจน พร้อมต้อนรับคุณในทุกวัน</p>
+                </div>
+
+                <div class="highlight-card">
+                    <div class="icon-box">
+                        <img src="images/icon-02.png" alt="หน้าร้านและเบเกอรี่อบสดใหม่">
+                    </div>
+                    <h3>ขนมอบสดใหม่ทุกเช้า</h3>
+                    <p>เบเกอรี่โฮมเมดสูตรพิเศษ หอมกรุ่นจากเตาหน้าร้านทุกวัน คู่กับกาแฟแก้วโปรด</p>
+                </div>
+
+                <div class="highlight-card">
+                    <div class="icon-box">
+                        <img src="images/icon-03.png" alt="โปรโมชั่นสุดคุ้ม">
+                    </div>
+                    <h3>โปรโมชั่นสุดคุ้มประจำเดือน</h3>
+                    <p>อิ่มอร่อยในราคาสบายกระเป๋า พร้อมสิทธิพิเศษและชุดจับคู่สุดคุ้มตลอดทั้งเดือน</p>
+                </div>
+
+                <div class="highlight-card">
+                    <div class="icon-box">
+                        <img src="images/icon-04.png" alt="เมล็ดกาแฟคุณภาพ">
+                    </div>
+                    <h3>เมล็ดกาแฟคัดสรรพิเศษ</h3>
+                    <p>ครบทั้งเมนูกาแฟนุ่มละมุนและกาแฟดำเข้มสดชื่น ชงสดใหม่แก้วต่อแก้ว</p>
+                </div>
+
+                <div class="highlight-card">
+                    <div class="icon-box">
+                        <img src="images/icon-05.png" alt="บรรยากาศอบอุ่นเหมือนอยู่บ้าน">
+                    </div>
+                    <h3>บรรยากาศอบอุ่นเป็นกันเอง</h3>
+                    <p>พื้นที่พักผ่อนสบายๆ สไตล์โฮมมี่ ให้ความรู้สึกผ่อนคลายเหมือนนั่งดื่มกาแฟที่บ้าน</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 4. Signature Menu Grid (ครบทั้ง 3 ภาพสินค้า) -->
+    <section id="menu" class="section menu-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>เมนูซิกเนเจอร์แนะนำ</h2>
+                <p>รังสรรค์จากเมล็ดกาแฟคุณภาพ ชงสดใหม่แก้วต่อแก้ว</p>
+            </div>
+
+            <div class="menu-grid">
+                <!-- สินค้าชิ้นที่ 1 -->
+                <div class="product-card">
+                    <div class="product-image-wrap">
+                        <img src="images/product-01.jpg" alt="กาแฟนุ่มละมุน สดชื่นทุกแก้ว">
+                    </div>
+                    <div class="product-info">
+                        <h3>กาแฟนุ่มละมุน ซิกเนเจอร์</h3>
+                        <p>สัมผัสนุ่มละมุนลิ้น หอมกลิ่นกาแฟคั่วกลาง ท็อปด้วยฟองครีมนุ่มกลมกล่อม</p>
+                        <div class="product-footer">
+                            <span class="price">85 บาท</span>
+                            <button class="btn btn-primary order-btn" data-menu="กาแฟนุ่มละมุน ซิกเนเจอร์ (85 บาท)">สั่งเมนูนี้</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- สินค้าชิ้นที่ 2 -->
+                <div class="product-card">
+                    <div class="product-image-wrap">
+                        <img src="images/product-02.jpg" alt="ลาเต้เย็น">
+                    </div>
+                    <div class="product-info">
+                        <h3>ลาเต้เย็น</h3>
+                        <p>กาแฟเอสเพรสโซ่ช็อตเข้มข้น ผสานนมสดเย็นนุ่มละมุน สดชื่นในทุกแก้ว</p>
+                        <div class="product-footer">
+                            <span class="price">75 บาท</span>
+                            <button class="btn btn-primary order-btn" data-menu="ลาเต้เย็น (75 บาท)">สั่งเมนูนี้</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- สินค้าชิ้นที่ 3 -->
+                <div class="product-card">
+                    <div class="product-image-wrap">
+                        <img src="images/product-03.jpg" alt="อเมริกาโน่เย็น">
+                    </div>
+                    <div class="product-info">
+                        <h3>อเมริกาโน่เย็น</h3>
+                        <p>กาแฟดำหอมเข้ม สกัดสดใหม่แก้วต่อแก้ว ดื่มง่าย สดชื่นตื่นตัวได้ทุกวัน</p>
+                        <div class="product-footer">
+                            <span class="price">80 บาท</span>
+                            <button class="btn btn-primary order-btn" data-menu="อเมริกาโน่เย็น (80 บาท)">สั่งเมนูนี้</button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 5. Promotion Section -->
+    <section id="promotion" class="section promotion-section">
+        <div class="container">
+            <div class="promo-card">
+                <div class="promo-image">
+                    <img src="images/promotion.jpg" alt="โปรโมชั่นพิเศษ ละมุนคาเฟ่">
+                </div>
+                <div class="promo-content">
+                    <span class="promo-tag">โปรโมชั่นพิเศษประจำเดือน</span>
+                    <h2>จับคู่ความอร่อย เติมพลังยามเช้าและยามบ่าย</h2>
+                    <p>รับสิทธิ์สุดคุ้มเมื่อสั่งเครื่องดื่มเมนูใดก็ได้คู่กับเบเกอรี่อบสดใหม่หน้าร้าน หรือสั่งล่วงหน้าผ่านช่องทางออนไลน์ของเรา</p>
+                    <button class="btn btn-primary btn-large" id="claimPromoBtn">รับสิทธิ์โปรโมชั่นเลย</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- 6. Footer & Contact -->
+    <footer id="contact" class="footer">
+        <div class="container footer-grid">
+            <div class="footer-brand">
+                <img src="images/logo.png" alt="โลโก้ ละมุนคาเฟ่" class="footer-logo">
+                <h3>ละมุนคาเฟ่</h3>
+                <p>กาแฟดี ขนมอบสดใหม่ เติมช่วงเวลาธรรมดาให้อบอุ่นขึ้นในทุกๆ วัน</p>
+            </div>
+
+            <div class="footer-info">
+                <h4>เวลาเปิด - ปิดร้าน</h4>
+                <p>วันจันทร์ - วันศุกร์: 07:30 - 17:30 น.</p>
+                <p>วันเสาร์ - วันอาทิตย์: 08:00 - 18:30 น.</p>
+            </div>
+
+            <div class="footer-contact">
+                <h4>ติดต่อและพิกัดร้าน</h4>
+                <p>📍 ถนนสายหลัก บรรยากาศร่มรื่น ใจกลางเมือง</p>
+                <p>📞 โทร: 089-123-4567</p>
+                <p>💬 LINE: @lamooncafe</p>
+                <a href="https://maps.google.com" target="_blank" rel="noopener noreferrer" class="btn btn-secondary footer-btn">เปิดแผนที่ Google Maps</a>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 ละมุนคาเฟ่ (Lamoon Cafe). สงวนลิขสิทธิ์.</p>
+        </div>
+    </footer>
+
+    <!-- Modal แจ้งเตือนเมื่อกดสั่งซื้อ / รับโปรโมชั่น -->
+    <div class="modal-backdrop" id="actionModal">
+        <div class="modal-box">
+            <button class="modal-close" id="closeModalBtn">&times;</button>
+            <img src="images/logo.png" alt="ละมุนคาเฟ่" class="modal-logo">
+            <h3 id="modalTitle">สั่งออเดอร์ล่วงหน้า</h3>
+            <p id="modalMessage">คุณเลือกเมนูเรียบร้อยแล้ว สามารถทักแชทเพื่อยืนยันออเดอร์กับทางร้านได้ทันที</p>
+            <div class="modal-actions">
+                <a href="https://line.me" target="_blank" rel="noopener noreferrer" class="btn btn-primary">สั่งผ่าน LINE @lamooncafe</a>
+                <button class="btn btn-secondary" id="modalOkBtn">ปิดหน้าต่าง</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>

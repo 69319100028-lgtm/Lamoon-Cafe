@@ -1,0 +1,696 @@
+/* =========================================
+   ตัวแปรสีหลักตามอัตลักษณ์แบรนด์ "ละมุนคาเฟ่"
+   ========================================= */
+:root {
+    --bg-primary: #FAF6F0;      /* ครีมอ่อน / ลาเต้โฟม */
+    --bg-secondary: #EFE5D8;    /* ครีมเบจ / กระดาษคราฟท์อ่อน */
+    --text-primary: #4B2E1E;    /* น้ำตาลเอสเพรสโซ่ */
+    --text-secondary: #7A5640;  /* น้ำตาลคาราเมลเข้ม */
+    --btn-primary: #5D6E3A;     /* เขียวใบมะกอก / มัทฉะเข้ม */
+    --btn-hover: #46542B;       /* เขียวป่าลึก */
+    --white: #FFFFFF;
+    --shadow-soft: 0 10px 25px rgba(75, 46, 30, 0.08);
+    --shadow-hover: 0 15px 35px rgba(75, 46, 30, 0.15);
+    --radius-md: 16px;
+    --radius-lg: 24px;
+    --radius-pill: 50px;
+    --transition: all 0.3s ease;
+}
+
+/* =========================================
+   Reset & Base Styles
+   ========================================= */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 80px;
+}
+
+body {
+    font-family: 'Prompt', sans-serif;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    line-height: 1.6;
+    overflow-x: hidden;
+}
+
+h1, h2, h3, h4, .brand-logo span {
+    font-family: 'Mali', 'Prompt', sans-serif;
+    color: var(--text-primary);
+    font-weight: 700;
+}
+
+p {
+    color: var(--text-secondary);
+}
+
+img {
+    max-width: 100%;
+    display: block;
+}
+
+a {
+    text-decoration: none;
+    color: inherit;
+}
+
+.container {
+    width: 90%;
+    max-width: 1140px;
+    margin: 0 auto;
+}
+
+.section {
+    padding: 80px 0;
+}
+
+.section-header {
+    text-align: center;
+    max-width: 650px;
+    margin: 0 auto 50px;
+}
+
+.section-header h2 {
+    font-size: 2.2rem;
+    margin-bottom: 12px;
+}
+
+.section-header p {
+    font-size: 1.05rem;
+}
+
+/* =========================================
+   Buttons & Hover Effects
+   ========================================= */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: var(--radius-pill);
+    font-family: 'Prompt', sans-serif;
+    font-size: 1rem;
+    font-weight: 500;
+    cursor: pointer;
+    border: none;
+    transition: var(--transition);
+    text-align: center;
+}
+
+.btn-primary {
+    background-color: var(--btn-primary);
+    color: var(--white);
+    box-shadow: 0 4px 14px rgba(93, 110, 58, 0.3);
+}
+
+.btn-primary:hover {
+    background-color: var(--btn-hover);
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(70, 84, 43, 0.4);
+}
+
+.btn-secondary {
+    background-color: var(--bg-secondary);
+    color: var(--text-primary);
+    border: 1.5px solid var(--text-secondary);
+}
+
+.btn-secondary:hover {
+    background-color: var(--text-primary);
+    color: var(--bg-primary);
+    transform: translateY(-2px);
+}
+
+.btn-large {
+    padding: 15px 36px;
+    font-size: 1.1rem;
+}
+
+/* =========================================
+   1. Sticky Navbar
+   ========================================= */
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+    background-color: rgba(250, 246, 240, 0.95);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--bg-secondary);
+    transition: var(--transition);
+}
+
+.navbar.scrolled {
+    box-shadow: var(--shadow-soft);
+}
+
+.nav-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    height: 80px;
+}
+
+.brand-logo {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.brand-logo img {
+    height: 54px;
+    width: auto;
+    object-fit: contain;
+    transition: var(--transition);
+}
+
+.brand-logo:hover img {
+    transform: scale(1.05);
+}
+
+.brand-logo span {
+    font-size: 1.4rem;
+    color: var(--text-primary);
+}
+
+.nav-links {
+    display: flex;
+    align-items: center;
+    gap: 28px;
+}
+
+.nav-links a {
+    font-weight: 500;
+    color: var(--text-primary);
+    position: relative;
+    padding: 6px 0;
+    transition: var(--transition);
+}
+
+.nav-links a:not(.nav-cta)::after {
+    content: '';
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background-color: var(--btn-primary);
+    transition: var(--transition);
+}
+
+.nav-links a:not(.nav-cta):hover {
+    color: var(--btn-primary);
+}
+
+.nav-links a:not(.nav-cta):hover::after {
+    width: 100%;
+}
+
+.nav-cta {
+    background-color: var(--btn-primary);
+    color: var(--white) !important;
+    padding: 9px 22px !important;
+    border-radius: var(--radius-pill);
+}
+
+.nav-cta:hover {
+    background-color: var(--btn-hover);
+    transform: translateY(-2px);
+}
+
+.mobile-menu-btn {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.mobile-menu-btn span {
+    width: 26px;
+    height: 3px;
+    background-color: var(--text-primary);
+    border-radius: 3px;
+    transition: var(--transition);
+}
+
+/* =========================================
+   2. Hero Section
+   ========================================= */
+.hero-section {
+    padding: 24px 0 40px;
+}
+
+.hero-banner-wrapper {
+    position: relative;
+    width: 94%;
+    max-width: 1280px;
+    margin: 0 auto;
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    background-color: var(--bg-secondary);
+}
+
+.hero-image {
+    width: 100%;
+    height: 480px;
+    object-fit: cover;
+    object-position: right center;
+}
+
+.hero-overlay {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(250, 246, 240, 0.94) 0%, rgba(250, 246, 240, 0.82) 48%, rgba(250, 246, 240, 0.1) 100%);
+    display: flex;
+    align-items: center;
+}
+
+.hero-content {
+    max-width: 560px;
+    margin-left: 5%;
+}
+
+.hero-badge {
+    display: inline-block;
+    background-color: var(--bg-secondary);
+    color: var(--text-secondary);
+    padding: 6px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 0.9rem;
+    font-weight: 500;
+    margin-bottom: 16px;
+}
+
+.hero-content h1 {
+    font-size: 2.5rem;
+    line-height: 1.3;
+    margin-bottom: 16px;
+}
+
+.hero-content p {
+    font-size: 1.05rem;
+    margin-bottom: 28px;
+}
+
+.hero-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+}
+
+/* =========================================
+   3. Brand Highlights Section (จัดวาง 5 ไอคอนแบบสมมาตร)
+   ========================================= */
+.highlights-grid {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 24px;
+}
+
+.highlight-card {
+    flex: 1 1 300px;
+    max-width: 350px;
+    background-color: var(--bg-secondary);
+    padding: 32px 24px;
+    border-radius: var(--radius-md);
+    text-align: center;
+    transition: var(--transition);
+    border: 1px solid rgba(122, 86, 64, 0.12);
+}
+
+.highlight-card:hover {
+    transform: translateY(-6px);
+    box-shadow: var(--shadow-soft);
+}
+
+.icon-box {
+    width: 88px;
+    height: 88px;
+    margin: 0 auto 18px;
+    transition: var(--transition);
+}
+
+.highlight-card:hover .icon-box {
+    transform: scale(1.08) rotate(3deg);
+}
+
+.highlight-card h3 {
+    font-size: 1.25rem;
+    margin-bottom: 10px;
+}
+
+.highlight-card p {
+    font-size: 0.95rem;
+}
+
+/* =========================================
+   4. Signature Menu Grid (3 คอลัมน์)
+   ========================================= */
+.menu-section {
+    background-color: var(--bg-secondary);
+}
+
+.menu-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+}
+
+.product-card {
+    background-color: var(--bg-primary);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    box-shadow: var(--shadow-soft);
+    transition: var(--transition);
+    display: flex;
+    flex-direction: column;
+}
+
+.product-card:hover {
+    transform: translateY(-8px);
+    box-shadow: var(--shadow-hover);
+}
+
+.product-image-wrap {
+    overflow: hidden;
+    aspect-ratio: 1 / 1;
+}
+
+.product-image-wrap img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.5s ease;
+}
+
+.product-card:hover .product-image-wrap img {
+    transform: scale(1.05);
+}
+
+.product-info {
+    padding: 24px;
+    display: flex;
+    flex-direction: column;
+    flex-grow: 1;
+}
+
+.product-info h3 {
+    font-size: 1.3rem;
+    margin-bottom: 8px;
+}
+
+.product-info p {
+    font-size: 0.93rem;
+    margin-bottom: 20px;
+    flex-grow: 1;
+}
+
+.product-footer {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding-top: 16px;
+    border-top: 1px dashed rgba(122, 86, 64, 0.25);
+}
+
+.price {
+    font-family: 'Mali', sans-serif;
+    font-size: 1.3rem;
+    font-weight: 700;
+    color: var(--text-primary);
+}
+
+/* =========================================
+   5. Promotion Section
+   ========================================= */
+.promo-card {
+    background-color: var(--bg-secondary);
+    border-radius: var(--radius-lg);
+    overflow: hidden;
+    display: grid;
+    grid-template-columns: 1fr 1.1fr;
+    align-items: center;
+    box-shadow: var(--shadow-soft);
+    border: 2px solid rgba(93, 110, 58, 0.2);
+}
+
+.promo-image img {
+    width: 100%;
+    height: 100%;
+    min-height: 360px;
+    object-fit: cover;
+}
+
+.promo-content {
+    padding: 44px;
+}
+
+.promo-tag {
+    display: inline-block;
+    background-color: var(--btn-primary);
+    color: var(--white);
+    padding: 6px 16px;
+    border-radius: var(--radius-pill);
+    font-size: 0.85rem;
+    font-weight: 500;
+    margin-bottom: 16px;
+}
+
+.promo-content h2 {
+    font-size: 1.95rem;
+    line-height: 1.35;
+    margin-bottom: 14px;
+}
+
+.promo-content p {
+    margin-bottom: 28px;
+    font-size: 1rem;
+}
+
+/* =========================================
+   6. Footer & Contact
+   ========================================= */
+.footer {
+    background-color: var(--text-primary);
+    color: var(--bg-primary);
+    padding-top: 64px;
+}
+
+.footer h3, .footer h4 {
+    color: var(--bg-primary);
+    margin-bottom: 16px;
+}
+
+.footer p {
+    color: var(--bg-secondary);
+    font-size: 0.95rem;
+    margin-bottom: 8px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 1.3fr 1fr 1.2fr;
+    gap: 40px;
+    padding-bottom: 48px;
+    border-bottom: 1px solid rgba(239, 229, 216, 0.2);
+}
+
+.footer-logo {
+    width: 90px;
+    margin-bottom: 14px;
+    background-color: var(--bg-primary);
+    padding: 6px;
+    border-radius: 50%;
+}
+
+.footer-btn {
+    margin-top: 14px;
+    background-color: var(--bg-primary);
+    color: var(--text-primary);
+    border: none;
+}
+
+.footer-btn:hover {
+    background-color: var(--btn-primary);
+    color: var(--white);
+}
+
+.footer-bottom {
+    text-align: center;
+    padding: 20px 0;
+    font-size: 0.9rem;
+}
+
+/* =========================================
+   Modal Popup
+   ========================================= */
+.modal-backdrop {
+    position: fixed;
+    inset: 0;
+    background-color: rgba(75, 46, 30, 0.65);
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+    opacity: 0;
+    visibility: hidden;
+    transition: var(--transition);
+    padding: 20px;
+}
+
+.modal-backdrop.active {
+    opacity: 1;
+    visibility: visible;
+}
+
+.modal-box {
+    background-color: var(--bg-primary);
+    border-radius: var(--radius-lg);
+    padding: 36px 28px;
+    max-width: 440px;
+    width: 100%;
+    text-align: center;
+    position: relative;
+    box-shadow: var(--shadow-hover);
+    transform: translateY(20px);
+    transition: var(--transition);
+}
+
+.modal-backdrop.active .modal-box {
+    transform: translateY(0);
+}
+
+.modal-close {
+    position: absolute;
+    top: 16px;
+    right: 20px;
+    background: none;
+    border: none;
+    font-size: 1.8rem;
+    color: var(--text-secondary);
+    cursor: pointer;
+}
+
+.modal-logo {
+    width: 80px;
+    margin: 0 auto 14px;
+}
+
+.modal-box h3 {
+    font-size: 1.5rem;
+    margin-bottom: 10px;
+}
+
+.modal-box p {
+    margin-bottom: 24px;
+}
+
+.modal-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+/* =========================================
+   Responsive Design (แท็บเล็ต & มือถือ)
+   ========================================= */
+@media (max-width: 992px) {
+    .hero-image {
+        height: 420px;
+    }
+
+    .hero-content h1 {
+        font-size: 2rem;
+    }
+
+    .menu-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+
+    .promo-card {
+        grid-template-columns: 1fr;
+    }
+
+    .promo-image img {
+        max-height: 340px;
+    }
+
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .mobile-menu-btn {
+        display: flex;
+    }
+
+    .nav-links {
+        position: absolute;
+        top: 80px;
+        left: 0;
+        right: 0;
+        background-color: var(--bg-primary);
+        flex-direction: column;
+        padding: 24px;
+        gap: 18px;
+        border-bottom: 2px solid var(--bg-secondary);
+        box-shadow: var(--shadow-soft);
+        display: none;
+    }
+
+    .nav-links.active {
+        display: flex;
+    }
+
+    .hero-banner-wrapper {
+        width: 100%;
+        border-radius: 0;
+    }
+
+    .hero-image {
+        height: 360px;
+    }
+
+    .hero-overlay {
+        background: rgba(250, 246, 240, 0.88);
+    }
+
+    .hero-content {
+        margin: 0 auto;
+        text-align: center;
+        padding: 0 16px;
+    }
+
+    .hero-content h1 {
+        font-size: 1.75rem;
+    }
+
+    .hero-buttons {
+        justify-content: center;
+    }
+
+    .highlight-card {
+        max-width: 100%;
+    }
+
+    .menu-grid,
+    .footer-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .promo-content {
+        padding: 28px 22px;
+    }
+
+    .section {
+        padding: 56px 0;
+    }
+}
